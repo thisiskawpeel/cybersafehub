@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberSafe Hub — Cybersecurity Toolkit</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;600&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+
+  <canvas id="gridCanvas"></canvas>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <i class="fas fa-shield-halved"></i>
+        <span>CyberSafe<span class="accent-b">Hub</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#tools"   class="nav-link">Tools</a></li>
+        <li><a href="#learn"   class="nav-link">Learn</a></li>
+        <li><a href="#updates" class="nav-link">Updates</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge reveal"><i class="fas fa-circle-check"></i> Free &middot; No signup &middot; Runs in your browser</div>
+      <h1 class="hero-headline reveal">
+        Stay <span class="accent-g">Safe Online</span><br>with CyberSafe Hub
+      </h1>
+      <p class="hero-sub reveal">Check passwords, detect phishing, and explore cybersecurity tools — built for students and beginners.</p>
+      <div class="hero-cta reveal">
+        <a href="#password-tool" class="btn btn-primary" id="heroPwBtn"><i class="fas fa-lock"></i> Try Password Checker</a>
+        <a href="#quiz-tool"     class="btn btn-outline" id="heroQuizBtn"><i class="fas fa-brain"></i> Start Quiz</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">Tools</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">10</span><span class="stat-label">Quiz Questions</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">Hash Algorithms</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="shield-wrap">
+        <div class="shield-ring ring-3"></div>
+        <div class="shield-ring ring-2"></div>
+        <div class="shield-ring ring-1"></div>
+        <div class="shield-core"><i class="fas fa-shield-halved"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TOOLS SECTION ══ -->
+  <section class="section tools-section" id="tools">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">// TOOLKIT</span>
+        <h2 class="section-title">Interactive <span class="accent-g">Security Tools</span></h2>
+        <p class="section-sub">Three tools to build your cybersecurity knowledge hands-on.</p>
+      </div>
+
+      <div class="tool-tabs reveal">
+        <button class="tab-btn active" data-tab="password"><i class="fas fa-lock"></i> Password Checker</button>
+        <button class="tab-btn" data-tab="quiz"><i class="fas fa-brain"></i> Phishing Quiz</button>
+        <button class="tab-btn" data-tab="hash"><i class="fas fa-hashtag"></i> Hash Generator</button>
+      </div>
+
+      <!-- ─── A. PASSWORD CHECKER ─── -->
+      <div class="tool-panel active" id="password-tool">
+        <div class="tool-card reveal">
+          <div class="tool-card-header">
+            <div class="tool-icon blue"><i class="fas fa-lock-open"></i></div>
+            <div>
+              <h3>Password Strength Checker</h3>
+              <p>Analyse your password in real time. Nothing is stored or sent.</p>
+              <p>This is completely safe your password is not being saved or looked at anywhere.</p>
+              <p>This might not be completely accurate as it is a conceptual and prototype checker.</p>
+            </div>
+          </div>
+          <div class="pw-input-wrap">
+            <input type="password" id="pwInput" placeholder="Type your password here…" autocomplete="off" spellcheck="false" />
+            <button class="pw-toggle" id="pwToggle" aria-label="Show/hide password"><i class="fas fa-eye" id="pwEyeIcon"></i></button>
+          </div>
+          <div class="strength-section" id="strengthSection" style="display:none">
+            <div class="strength-label-row">
+              <span class="s-label-text">Strength:</span>
+              <span class="strength-badge" id="strengthLabel">—</span>
+            </div>
+            <div class="strength-bar-track"><div class="strength-bar" id="strengthBar"></div></div>
+            <div class="criteria-grid">
+              <div class="criterion" id="cLen">
+                <i class="fas fa-ruler-horizontal"></i>
+                <div><strong>Length</strong><span id="cLenNote">—</span></div>
+              </div>
+              <div class="criterion" id="cUpper">
+                <i class="fas fa-arrow-up"></i>
+                <div><strong>Uppercase</strong><span id="cUpperNote">—</span></div>
+              </div>
+              <div class="criterion" id="cLower">
+                <i class="fas fa-arrow-down"></i>
+                <div><strong>Lowercase</strong><span id="cLowerNote">—</span></div>
+              </div>
+              <div class="criterion" id="cNum">
+                <i class="fas fa-hashtag"></i>
+                <div><strong>Numbers</strong><span id="cNumNote">—</span></div>
+              </div>
+              <div class="criterion" id="cSym">
+                <i class="fas fa-at"></i>
+                <div><strong>Symbols</strong><span id="cSymNote">—</span></div>
+              </div>
+              <div class="criterion" id="cCrack">
+                <i class="fas fa-clock"></i>
+                <div><strong>Est. Crack Time</strong><span id="cCrackNote">—</span></div>
+              </div>
+            </div>
+            <div class="pw-tips" id="pwTips"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── B. PHISHING QUIZ ─── -->
+      <div class="tool-panel" id="quiz-tool">
+        <div class="tool-card reveal">
+          <div class="tool-card-header">
+            <div class="tool-icon green"><i class="fas fa-fish"></i></div>
+            <div>
+              <h3>Phishing Awareness Quiz</h3>
+              <p>Can you spot the scam? 10 questions to test your instincts.</p>
+            </div>
+          </div>
+
+          <!-- Intro -->
+          <div id="quizIntro">
+            <div class="quiz-intro-body">
+              <p>You'll see emails, URLs, and messages. Decide if each is <strong>Safe</strong> or <strong>Phishing</strong>.</p>
+              <ul class="quiz-intro-list">
+                <li><i class="fas fa-check-circle accent-g"></i> 10 questions</li>
+                <li><i class="fas fa-check-circle accent-g"></i> Instant feedback &amp; explanation after each</li>
+                <li><i class="fas fa-check-circle accent-g"></i> Final rating: Beginner / Intermediate / Expert</li>
+              </ul>
+              <button class="btn btn-primary" id="startQuiz"><i class="fas fa-play"></i> Start Quiz</button>
+            </div>
+          </div>
+
+          <!-- Quiz Play -->
+          <div id="quizPlay" style="display:none">
+            <div class="quiz-progress-row">
+              <span id="quizProgressLabel">Question 1 / 10</span>
+              <span id="quizScoreLabel">Score: 0</span>
+            </div>
+            <div class="quiz-progress-bar-track"><div id="quizProgressFill"></div></div>
+            <div class="quiz-question-card">
+              <div class="quiz-q-type" id="quizQType"></div>
+              <div class="quiz-q-display" id="quizQDisplay"></div>
+              <p class="quiz-q-text" id="quizQText"></p>
+              <div class="quiz-choices" id="quizChoices"></div>
+              <div class="quiz-feedback" id="quizFeedback" style="display:none"></div>
+              <button class="btn btn-primary" id="quizNextBtn" style="display:none">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <!-- Result -->
+          <div id="quizResult" style="display:none">
+            <div class="quiz-result-inner">
+              <div class="result-icon" id="resultIcon"></div>
+              <h3 id="resultTitle"></h3>
+              <p id="resultDesc"></p>
+              <div class="result-score-bar" id="resultScoreBar"></div>
+              <button class="btn btn-primary" id="retryQuiz"><i class="fas fa-redo"></i> Try Again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── C. HASH GENERATOR ─── -->
+      <div class="tool-panel" id="hash-tool">
+        <div class="tool-card reveal">
+          <div class="tool-card-header">
+            <div class="tool-icon teal"><i class="fas fa-hashtag"></i></div>
+            <div>
+              <h3>Hash Generator</h3>
+              <p>Convert any text into MD5, SHA-1, or SHA-256 hashes instantly.</p>
+            </div>
+          </div>
+          <div class="hash-info-box">
+            <i class="fas fa-circle-info"></i>
+            <span>Hashing converts data into a fixed-length string. It's a one-way process used to protect passwords and verify file integrity.</span>
+          </div>
+          <textarea id="hashInput" placeholder="Type or paste any text here…" rows="4"></textarea>
+          <div class="hash-results">
+            <div class="hash-row">
+              <div class="hash-row-label"><span class="hash-algo">MD5</span><span class="hash-badge warn">Not recommended for security</span></div>
+              <div class="hash-value-wrap"><code id="md5Out" class="hash-value">—</code><button class="copy-btn" data-target="md5Out"><i class="fas fa-copy"></i></button></div>
+            </div>
+            <div class="hash-row">
+              <div class="hash-row-label"><span class="hash-algo">SHA-1</span><span class="hash-badge warn">Legacy use only</span></div>
+              <div class="hash-value-wrap"><code id="sha1Out" class="hash-value">—</code><button class="copy-btn" data-target="sha1Out"><i class="fas fa-copy"></i></button></div>
+            </div>
+            <div class="hash-row">
+              <div class="hash-row-label"><span class="hash-algo">SHA-256</span><span class="hash-badge good">Recommended</span></div>
+              <div class="hash-value-wrap"><code id="sha256Out" class="hash-value">—</code><button class="copy-btn" data-target="sha256Out"><i class="fas fa-copy"></i></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ LEARN SECTION ══ -->
+  <section class="section learn-section" id="learn">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">// LEARN</span>
+        <h2 class="section-title">Cybersecurity <span class="accent-b">Basics</span></h2>
+        <p class="section-sub">Short, beginner-friendly explanations of the core concepts.</p>
+      </div>
+      <div class="learn-grid">
+        <article class="learn-card reveal">
+          <div class="learn-icon blue"><i class="fas fa-fish"></i></div>
+          <h3>What is Phishing?</h3>
+          <p>Phishing is a cyberattack where criminals impersonate trusted sources — like your bank or Google — to trick you into revealing passwords, credit card numbers, or personal data.</p>
+          <p>Common signs: urgent language, mismatched URLs, unexpected attachments, and requests for sensitive information.</p>
+          <div class="learn-tip blue"><i class="fas fa-lightbulb"></i> Always verify the full URL before clicking any link, especially in emails.</div>
+        </article>
+        <article class="learn-card reveal">
+          <div class="learn-icon green"><i class="fas fa-key"></i></div>
+          <h3>Why Strong Passwords Matter</h3>
+          <p>Weak passwords can be cracked in seconds using automated tools. A password like <code>password123</code> falls almost instantly, while a 16-character mix of symbols and letters could take centuries.</p>
+          <p>Use a password manager, never reuse passwords, and enable two-factor authentication wherever possible.</p>
+          <div class="learn-tip green"><i class="fas fa-lightbulb"></i> A strong password is long, random, and unique per account.</div>
+        </article>
+        <article class="learn-card reveal">
+          <div class="learn-icon teal"><i class="fas fa-hashtag"></i></div>
+          <h3>What is Hashing?</h3>
+          <p>Hashing is a one-way process that converts any input into a fixed-length string. The same input always produces the same output, but you can't reverse it to recover the original data.</p>
+          <p>Websites store hashed passwords — so even if a database leaks, your actual password stays protected.</p>
+          <div class="learn-tip teal"><i class="fas fa-lightbulb"></i> SHA-256 is the current industry standard for secure hashing.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ UPDATES ══ -->
+  <section class="section updates-section" id="updates">
+    <div class="container">
+      <div class="updates-card reveal">
+        <div class="updates-left">
+          <span class="section-label">// STAY UPDATED</span>
+          <h2>Get Cyber Tips <span class="accent-g">Weekly</span></h2>
+          <p>Short, actionable cybersecurity tips in your inbox. No spam, ever.</p>
+          <ul class="updates-list">
+            <li><i class="fas fa-check accent-g"></i> New threats &amp; how to avoid them</li>
+            <li><i class="fas fa-check accent-g"></i> Tool tutorials and walkthroughs</li>
+            <li><i class="fas fa-check accent-g"></i> Beginner-friendly explanations</li>
+          </ul>
+        </div>
+        <div class="updates-right">
+          <form class="subscribe-form" id="subscribeForm">
+            <label for="subEmail">Your Email Address</label>
+            <input type="email" id="subEmail" placeholder="you@example.com" required />
+            <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Subscribe Free</button>
+            <p class="sub-note" id="subNote"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <i class="fas fa-shield-halved"></i>
+          <span>CyberSafe<span class="accent-b">Hub</span></span>
+        </div>
+        <p class="footer-copy">All tools run locally in your browser. Your data is never stored or transmitted.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+  <script src="script.js"></script>
+</body>
+</html>
